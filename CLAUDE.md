@@ -21,8 +21,8 @@ Veröffentlichen: `npm run build`, dann `docs/` mitcommitten und `main` pushen. 
 
 1. **Sprache Deutsch**, Endkunden werden geduzt, Händler im Portal ebenfalls.
 2. **Niemals Gedankenstriche** (– oder —) in UI-Texten, Kommentaren oder Doku. Stattdessen Doppelpunkt, Komma, Punkt oder "bis" (z. B. "12.000 bis 18.000 €").
-3. **Keine erfundenen Echtdaten**: alle Firmen, Personen, Bewertungen sind Demo-Daten aus `src/data/seed.ts`. Keine echten Firmennamen als Händler, keine echten Logos von Dritten außer Markenbuttons (WhatsApp, Google) in Originalfarben.
-4. **Nichts von Wiveda kopieren** (Texte, Layout, Bilder). Nur Funktionen dienen als Vorbild.
+3. **Keine erfundenen Echtdaten**: alle Firmen, Personen, Bewertungen sind Demo-Daten aus `src/data/seed.ts`. Keine echten Firmennamen als Händler. Echte Logos nur als Markenbuttons (WhatsApp, Google) und als **Fahrzeugmarken-Logos** in Originalfarben (`public/img/marken`, Komponenten `MarkenLogo`, `MarkenKacheln`, `MarkenWahl` aus `src/components/fahrzeug/Marken.tsx`), nur zur Kennzeichnung der Marke.
+4. **Nichts von Wiveda kopieren** (Texte, Bilder, Code). Wiveda ist Vorbild für Aufbau und Bedienung: kleine Headline, Konfigurator direkt im Hero, Logo-Kacheln für Marken, kurzer Funnel, mobile Sidebar mit Icons.
 5. Jede Seite muss **ohne Konsolenfehler** laufen, mobil und Desktop. `npm run build` muss fehlerfrei sein.
 
 ## Design-System
@@ -40,6 +40,12 @@ Global und automatisch: eigener Cursor, Scroll-Fortschrittsbalken, Header verste
 Portale sind App-Bereiche: dort nur dezente Übergänge, kein eigener Cursor, kein Lenis.
 
 **Referenzen zum Abschauen:** `src/pages/public/Startseite.tsx` (Website), `src/pages/haendler/Dashboard.tsx` (Portal).
+
+### Conversion-Regeln (Ankauf)
+
+- Der Konfigurator (`src/components/fahrzeug/Konfigurator.tsx`) ist das Hauptargument: startet vorbelegt, zeigt sofort einen Live-Preis.
+- Funnel `Verkaufen.tsx` hat 4 Schritte: Marke und Modell (Logo-Kacheln, Modell tippen springt weiter), Alter und Kilometer (Chips, Regler), Zustand und Wunsch (optionale Details eingeklappt), Kontakt. Kommt der Nutzer mit Marke und Modell aus dem Konfigurator, startet er bei Schritt 2.
+- Headlines auf Einstiegsseiten bleiben klein (etwa 2 bis 2,5 rem), die Interaktion steht im Vordergrund.
 
 ## Daten und Logik
 

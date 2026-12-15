@@ -1,0 +1,1 @@
+import{t as e}from"./Platzhalter-Bm3lG3Oq.js";import{Vt as t}from"./index-Dvd0nSVU.js";var n=t();function r(){return(0,n.jsx)(e,{titel:`Über uns`,bauplan:`W7`,hell:!1})}export{r as default};

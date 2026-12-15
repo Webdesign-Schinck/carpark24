@@ -6,7 +6,7 @@
 import { useState, type ReactNode } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion'
-import { Heart, Menu, X, Phone, Mail, MapPin, ArrowRight, UserRound } from 'lucide-react'
+import { Heart, Menu, X, Phone, Mail, MapPin, ArrowRight, UserRound, Search, Megaphone, Lightbulb, Store, Zap } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import { Button, Logo, WhatsAppIcon, Feld, Textfeld, Checkbox } from '@/components/ui'
 import { Reveal, WordReveal, Marquee } from '@/components/motion'
@@ -65,22 +65,75 @@ function Header({ hell }: { hell: boolean }) {
         </div>
       </motion.header>
 
-      {/* Mobiles Vollbildmenü */}
+      {/* Mobile Sidebar: wenige, klare Punkte mit Icons */}
       <AnimatePresence>
-        {menue && (
-          <motion.div className="fixed inset-0 z-[88] flex flex-col bg-ink-950 p-6 text-white" initial={{ clipPath: 'inset(0 0 100% 0)' }} animate={{ clipPath: 'inset(0 0 0% 0)' }} exit={{ clipPath: 'inset(0 0 100% 0)' }} transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}>
-            <div className="flex items-center justify-between"><Logo /><button onClick={() => setMenue(false)} className="flex size-11 items-center justify-center rounded-full bg-white/10" aria-label="Menü schließen"><X /></button></div>
-            <nav className="mt-12 flex flex-col gap-2">
-              {[...HAUPTNAV, { to: '/merkliste', label: 'Merkliste' }, { to: s.angemeldet ? STARTSEITE_JE_ROLLE[s.rolle] : '/login', label: s.angemeldet ? 'Mein Bereich' : 'Anmelden' }].map((n, i) => (
-                <motion.div key={n.to} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 + i * 0.05 }}>
-                  <Link to={n.to} onClick={() => setMenue(false)} className="h-section block py-2 text-4xl">{n.label}</Link>
-                </motion.div>
-              ))}
-            </nav>
-            <div className="mt-auto"><Button to="/verkaufen" groesse="lg" block onClick={() => setMenue(false)}>Jetzt Auto verkaufen</Button></div>
-          </motion.div>
-        )}
+        {menue && <MobileSidebar onClose={() => setMenue(false)} merkAnzahl={merkAnzahl} />}
       </AnimatePresence>
+    </>
+  )
+}
+
+/* ---------- Mobile Sidebar ---------- */
+function MobileSidebar({ onClose, merkAnzahl }: { onClose: () => void; merkAnzahl: number }) {
+  const s = useSession()
+  const { pathname } = useLocation()
+  const links = [
+    { to: '/boerse', label: 'Auto kaufen', text: 'Alle Fahrzeuge in der Börse', icon: Search },
+    { to: '/inserieren', label: 'Privat inserieren', text: 'Kostenlos, mit KI-Assistent', icon: Megaphone },
+    { to: '/merkliste', label: 'Merkliste', text: merkAnzahl ? `${merkAnzahl} gemerkt` : 'Deine Favoriten', icon: Heart, zahl: merkAnzahl },
+    { to: '/so-funktionierts', label: "So funktioniert's", text: 'In 4 Schritten zum Verkauf', icon: Lightbulb },
+    { to: '/fuer-haendler', label: 'Für Händler', text: 'Leads und Kunden gewinnen', icon: Store },
+  ]
+  return (
+    <>
+      <motion.div className="fixed inset-0 z-[87] bg-ink-950/60 backdrop-blur-sm lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
+      <motion.aside role="dialog" aria-modal="true" aria-label="Menü"
+        className="fixed inset-y-0 right-0 z-[88] flex w-[88vw] max-w-[360px] flex-col overflow-y-auto bg-ink-900 text-white shadow-2xl ring-1 ring-white/10 lg:hidden"
+        initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }} transition={{ type: 'spring', stiffness: 380, damping: 38 }}>
+        <div className="flex items-center justify-between px-5 pt-5">
+          <Logo />
+          <button onClick={onClose} className="flex size-10 items-center justify-center rounded-full bg-white/10" aria-label="Menü schließen"><X className="size-5" /></button>
+        </div>
+
+        {/* Hauptaktion */}
+        <Link to="/verkaufen" onClick={onClose} className="relative mx-4 mt-6 overflow-hidden rounded-3xl bg-gradient-to-br from-brand-500 to-brand-700 p-5">
+          <span className="absolute -top-8 -right-6 size-28 rounded-full bg-white/15 blur-xl" />
+          <span className="relative flex items-center gap-3">
+            <span className="flex size-12 items-center justify-center rounded-2xl bg-white text-brand-600"><Zap className="size-6" /></span>
+            <span className="flex-1"><span className="block text-lg font-extrabold">Auto verkaufen</span><span className="text-sm text-white/80">Preis in 10 Sekunden</span></span>
+            <ArrowRight className="size-5" />
+          </span>
+        </Link>
+
+        <nav className="mt-4 px-2">
+          {links.map((l, i) => {
+            const aktiv = pathname.startsWith(l.to)
+            return (
+              <motion.div key={l.to} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.08 + i * 0.04 }}>
+                <Link to={l.to} onClick={onClose} className={cn('flex items-center gap-3.5 rounded-2xl px-3 py-3 transition', aktiv ? 'bg-white/10' : 'hover:bg-white/[0.06]')}>
+                  <span className={cn('relative flex size-11 shrink-0 items-center justify-center rounded-2xl', aktiv ? 'bg-brand-500 text-white' : 'bg-white/[0.07] text-brand-300')}>
+                    <l.icon className="size-5" />
+                    {!!l.zahl && <span className="absolute -top-1 -right-1 flex size-5 items-center justify-center rounded-full bg-brand-500 text-[0.65rem] font-bold text-white ring-2 ring-ink-900">{l.zahl}</span>}
+                  </span>
+                  <span className="min-w-0"><span className="block font-bold">{l.label}</span><span className="block truncate text-xs text-white/50">{l.text}</span></span>
+                </Link>
+              </motion.div>
+            )
+          })}
+        </nav>
+
+        <div className="mt-auto space-y-3 border-t border-white/8 p-4">
+          <Link to={s.angemeldet ? STARTSEITE_JE_ROLLE[s.rolle] : '/login'} onClick={onClose} className="flex items-center gap-3 rounded-2xl bg-white/[0.06] px-3 py-3">
+            <span className="flex size-10 items-center justify-center rounded-full bg-white/10"><UserRound className="size-5" /></span>
+            <span className="flex-1 font-bold">{s.angemeldet ? `Mein Bereich${s.nutzer ? `, ${s.nutzer.vorname}` : ''}` : 'Anmelden oder registrieren'}</span>
+            <ArrowRight className="size-4 text-white/50" />
+          </Link>
+          <div className="grid grid-cols-2 gap-2">
+            <a href={KONTAKT.telefonLink} className="flex items-center justify-center gap-2 rounded-full bg-white/10 py-3 text-sm font-bold"><Phone className="size-4" />Anrufen</a>
+            <a href={KONTAKT.whatsapp} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 rounded-full bg-whatsapp py-3 text-sm font-bold text-white"><WhatsAppIcon className="size-5" />WhatsApp</a>
+          </div>
+        </div>
+      </motion.aside>
     </>
   )
 }

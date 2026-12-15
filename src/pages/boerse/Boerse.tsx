@@ -4,6 +4,7 @@ import { useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Search, SlidersHorizontal, LayoutGrid, Rows3, X, BellRing, SearchX } from 'lucide-react'
 import { cn } from '@/lib/cn'
+import { MarkenLogo } from '@/components/fahrzeug/Marken'
 import { useDb } from '@/api/db'
 import { aktiveFahrzeuge } from '@/api/selectors'
 import { FahrzeugKarte } from '@/components/fahrzeug/FahrzeugKarte'
@@ -38,6 +39,11 @@ export default function Boerse() {
 
   const treffer = useMemo(() => sortiere(wendeFilterAn(alle, filter), sort, filter.plz), [alle, filter, sort])
   const chips = aktiveChips(filter)
+  const markenAnzahl = useMemo(() => {
+    const z = new Map<string, number>()
+    alle.forEach((f) => z.set(f.marke, (z.get(f.marke) ?? 0) + 1))
+    return [...z.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'de'))
+  }, [alle])
 
   /* Bei jeder Filteränderung wieder oben anfangen */
   useEffect(() => setSichtbar(SEITE), [sp])
@@ -57,18 +63,32 @@ export default function Boerse() {
   return (
     <div className="bg-ink-50 pb-24 text-ink-900">
       {/* Kopf mit Suche */}
-      <section className="relative overflow-hidden pt-32 pb-8 sm:pt-40">
+      <section className="relative overflow-hidden pt-24 pb-6 sm:pt-28">
         <div className="absolute -top-32 left-1/2 size-[560px] -translate-x-1/2 rounded-full bg-brand-100/80 blur-[120px]" />
         <div className="container-x relative">
           <span className="eyebrow text-brand-600"><span className="h-px w-6 bg-current" />Fahrzeugbörse</span>
-          <WordReveal as="h1" text="Finde dein nächstes Auto." className="h-display mt-3 text-5xl sm:text-7xl" />
+          <WordReveal as="h1" text="Finde dein nächstes Auto." className="h-display mt-2 text-[1.9rem] sm:text-[2.5rem]" />
           <Reveal delay={0.25}>
-            <form onSubmit={(e) => e.preventDefault()} className="mt-7 flex max-w-3xl items-center gap-2 rounded-full bg-white p-2 pl-6 shadow-[0_20px_50px_-20px_rgb(12_14_18/0.25)] ring-1 ring-ink-100 focus-within:ring-2 focus-within:ring-brand-500">
+            <form onSubmit={(e) => e.preventDefault()} className="mt-5 flex max-w-3xl items-center gap-2 rounded-full bg-white p-2 pl-6 shadow-[0_20px_50px_-20px_rgb(12_14_18/0.25)] ring-1 ring-ink-100 focus-within:ring-2 focus-within:ring-brand-500">
               <Search className="size-5 shrink-0 text-ink-400" />
               <input value={filter.q} onChange={(e) => aendere({ q: e.target.value })} placeholder="Marke, Modell oder Ort suchen" aria-label="Suche" className="h-12 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-ink-400" />
               {filter.q && <button type="button" aria-label="Suche leeren" onClick={() => aendere({ q: '' })} className="flex size-9 items-center justify-center rounded-full text-ink-400 hover:bg-ink-100"><X className="size-4" /></button>}
               <span className="hidden sm:block"><Button type="submit" magnetisch groesse="lg">Suchen</Button></span>
             </form>
+          </Reveal>
+          {/* Marken-Schnellwahl mit Original-Logos */}
+          <Reveal delay={0.35}>
+            <div className="scrollbar-none -mx-5 mt-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
+              {markenAnzahl.map(([m, n]) => {
+                const an = filter.marke === m
+                return (
+                  <button key={m} type="button" onClick={() => aendere({ marke: an ? '' : m, modell: '' })} aria-pressed={an}
+                    className={cn('flex shrink-0 items-center gap-2 rounded-full border py-1 pr-3.5 pl-1 text-sm font-bold transition', an ? 'border-brand-500 bg-brand-500 text-white' : 'border-ink-100 bg-white text-ink-800 hover:border-ink-300')}>
+                    <MarkenLogo dekorativ marke={m} className="size-8 rounded-full p-1 shadow-none" />{m}<span className={cn('text-xs font-semibold', an ? 'text-white/75' : 'text-ink-400')}>{n}</span>
+                  </button>
+                )
+              })}
+            </div>
           </Reveal>
         </div>
       </section>

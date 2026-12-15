@@ -159,9 +159,12 @@ export function CountUp({
   const ref = useRef<HTMLSpanElement>(null)
   const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' })
   const [anzeige, setAnzeige] = useState(format(0))
+  /* Beim ersten Erscheinen von 0 hochzählen, danach weich vom letzten Wert zum neuen (z. B. bei Live-Preisen) */
+  const letzter = useRef<number | null>(null)
   useEffect(() => {
     if (!inView) return
-    const c = animate(0, wert, { duration: dauer, ease: EASE, onUpdate: (v) => setAnzeige(format(v)) })
+    const von = letzter.current ?? 0
+    const c = animate(von, wert, { duration: letzter.current === null ? dauer : 0.6, ease: EASE, onUpdate: (v) => { letzter.current = v; setAnzeige(format(v)) } })
     return () => c.stop()
   }, [inView, wert]) // eslint-disable-line react-hooks/exhaustive-deps
   return (

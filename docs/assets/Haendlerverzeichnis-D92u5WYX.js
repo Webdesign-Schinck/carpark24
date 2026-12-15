@@ -1,1 +1,0 @@
-import{t as e}from"./Platzhalter-CyHtXUr6.js";import{Vt as t}from"./index-CtLpfl9w.js";var n=t();function r(){return(0,n.jsx)(e,{titel:`Händlerverzeichnis`,bauplan:`B4`,hell:!0})}export{r as default};

@@ -97,6 +97,7 @@ Wichtig: Kontaktdaten des Verkäufers erst nach Annahme durch den Händler freig
 3. **Wettbewerb:** große Ankäufer und die etablierten Börsen bieten ebenfalls Direktverkauf. Differenzierung: regional, persönlich, schnell, ehrliche Spanne.
 4. **Bewertungsqualität:** zu hohe Schätzungen erzeugen Frust bei der Besichtigung. Spannen konservativ halten, mit echten Ankaufsdaten nachschärfen.
 5. **Händlerakzeptanz:** Händler zahlen nur für gute Leads. Leadqualität (Fotos, Pflichtangaben, Telefonbestätigung) ist wichtiger als Menge.
+6. **Markenlogos:** Die Vorschau zeigt Original-Logos der Fahrzeugmarken zur Kennzeichnung (wie bei großen Börsen üblich). Vor dem Livegang rechtlich prüfen lassen, dass die Nutzung rein beschreibend bleibt (keine Werbung mit den Marken, kein Eindruck einer Partnerschaft).
 
 ## 8. Weg in die Produktion
 
