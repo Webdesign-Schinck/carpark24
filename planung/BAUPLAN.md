@@ -1,6 +1,6 @@
 # CarPark24 Bauplan der Vorschau
 
-Stand: 15.12.2026. Fundament, Startseite und Händler-Dashboard (Opus) sowie Sprint 1 (W2, W3, B1, B2, Sonnet) sind fertig. Alle übrigen Seiten werden nach diesem Plan gebaut.
+Stand: 15.12.2026. Fundament, Startseite und Händler-Dashboard (Opus) sowie Sprint 1 (W2, W3, B1, B2) und Sprint 2 (K1 bis K6, H2, H3, Sonnet) sind fertig. Alle übrigen Seiten werden nach diesem Plan gebaut.
 Jede Seite hat eine ID, die auch im Kommentar der Platzhalterdatei steht. Status: ✅ fertig, 🔨 in Arbeit, ⬜ offen.
 
 ## Reihenfolge (Sprints)
@@ -99,21 +99,21 @@ Mehrstufig: Firma, Ansprechpartner, Adresse, Gewerbenachweis-Upload (Demo), Schw
 
 ## Verkäuferkonto (Rolle privat, Demo: Thomas Berger)
 
-### K1 Übersicht ⬜
+### K1 Übersicht ✅
 Begrüßung, Karten: offene Verkaufsanfragen mit Status, **offenes Angebot hervorgehoben** (CP-24-1099, 14.800 €) mit Annehmen/Ablehnen, eigene Inserate mit Aufrufen/Merkungen/Anfragen, ungelesene Nachrichten, Merkliste-Teaser.
 
-### K2 Verkaufsanfragen ⬜
+### K2 Verkaufsanfragen ✅
 Liste der Leads mit `verkaeufer.nutzerId === nutzerId`, Status-Stepper je Anfrage (Eingang, Kontakt, Besichtigung, Angebot, Verkauft).
 
-### K3 Anfrage-Detail ⬜
+### K3 Anfrage-Detail ✅
 Fahrzeugdaten, Fotos, Preisspanne, zuständiger Händler mit Kontakt, Angebotskarte groß (Betrag `CountUp`, gültig bis mit Countdown, Nachricht des Händlers) mit `beantworteAngebot`, Verlauf-Timeline, Termin.
 
-### K4 Meine Inserate ⬜
+### K4 Meine Inserate ✅
 Inserate des Nutzers mit Status-Tabs (aktiv, Entwurf, in Prüfung, verkauft). Aktionen: bearbeiten (öffnet B6 vorbefüllt oder Modal), pausieren, als verkauft markieren, Top-Inserat buchen (Modal mit Paketen, Demo-Zahlung "Bezahlen mit PayPal/Karte" als Hinweis "in der Vorschau ohne Zahlung"). Statistik je Inserat (Aufrufe, Merkungen, Anfragen).
 
-### K5 Nachrichten ⬜ `Postfach`-Komponente.
+### K5 Nachrichten ✅ `Postfach`-Komponente.
 
-### K6 Profil ⬜
+### K6 Profil ✅
 Persönliche Daten, Benachrichtigungen (E-Mail, Push, WhatsApp), Passwort, Konto löschen (Modal mit Bestätigung, nur Toast).
 
 ---
@@ -122,10 +122,10 @@ Persönliche Daten, Benachrichtigungen (E-Mail, Push, WhatsApp), Passwort, Konto
 
 ### H1 Dashboard ✅
 
-### H2 Ankauf-Leads ⬜
+### H2 Ankauf-Leads ✅
 Tabs: Zur Annahme (zugewiesen), In Bearbeitung (kontaktiert, besichtigung, angebot), Abgeschlossen (angekauft, vermittelt), Verloren. Tabelle oder Karten: Foto, Fahrzeug, EZ, km, Ort plus Entfernung, Wunsch, Schätzung, Eingang (relativ), **Annahmefrist-Countdown** für "zugewiesen" (aus `zugewiesenAm` + Regel-Frist). Schnellaktionen Annehmen/Ablehnen (wie Dashboard).
 
-### H3 Lead-Detail ⬜ `LeadAnsicht`
+### H3 Lead-Detail ✅ `LeadAnsicht`
 Aktionen: Status setzen (Stepper klickbar), Verkäufer anrufen/WhatsApp, Termin planen (Modal, `erstelleTermin`), **Angebot abgeben** (Modal mit Betrag, Vorschlag aus Schätzung, Gültigkeit, Nachricht, `gibAngebot`), Als angekauft markieren (Modal Ankaufpreis, `setzeLeadStatus` mit `ankaufpreis`), Verloren (Grund wählen), Notiz hinzufügen. Hinweis zur Erfolgsprovision bei Partnern. Button "Als Inserat übernehmen" nach Ankauf (erstellt Fahrzeug mit `quelle: 'ankauf'`).
 
 ### H4 Pipeline ⬜

@@ -1,6 +1,13 @@
-import { Platzhalter } from '@/components/Platzhalter'
+/* K5: Nachrichten im Verkäuferkonto. Spezifikation: planung/BAUPLAN.md, Abschnitt K5. */
+import { PortalSeite } from '@/components/layout/Portal'
+import { Postfach } from '@/components/portal/Postfach'
+import { useSession } from '@/store/session'
 
-/* K5: Nachrichten. Spezifikation siehe planung/BAUPLAN.md, Abschnitt K5. */
 export default function Nachrichten() {
-  return <Platzhalter titel="Nachrichten" bauplan="K5" portal />
+  const s = useSession()
+  return (
+    <PortalSeite titel="Nachrichten" untertitel="Alle Unterhaltungen mit Händlern und Interessenten">
+      <Postfach nutzerId={s.nutzerId!} leadLink={(id) => `/konto/anfragen/${id}`} />
+    </PortalSeite>
+  )
 }
