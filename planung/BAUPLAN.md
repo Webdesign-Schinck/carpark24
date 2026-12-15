@@ -1,6 +1,6 @@
 # CarPark24 Bauplan der Vorschau
 
-Stand: 15.12.2026. Fundament, Startseite und Händler-Dashboard sind fertig (Opus). Alle übrigen Seiten werden nach diesem Plan gebaut.
+Stand: 15.12.2026. Fundament, Startseite und Händler-Dashboard (Opus) sowie Sprint 1 (W2, W3, B1, B2, Sonnet) sind fertig. Alle übrigen Seiten werden nach diesem Plan gebaut.
 Jede Seite hat eine ID, die auch im Kommentar der Platzhalterdatei steht. Status: ✅ fertig, 🔨 in Arbeit, ⬜ offen.
 
 ## Reihenfolge (Sprints)
@@ -31,7 +31,7 @@ Nach jedem Sprint: `npm run build`, Screenshots Desktop und Mobil, commit, push,
 ### W1 Startseite ✅
 Hero mit Schnellbewertung, Markenlaufband, drei Wege, Ablauf mit Vorhangbild, gegenläufige Schrift, Neu im Park, Zahlen, Händler-Teaser, Stimmen, FAQ.
 
-### W2 Auto verkaufen (Ankauf-Funnel) ⬜ `pages/public/Verkaufen.tsx`
+### W2 Auto verkaufen (Ankauf-Funnel) ✅ `pages/public/Verkaufen.tsx`
 Das Herzstück. Mehrstufiges Formular, dunkel, links Schritte, rechts Live-Zusammenfassung mit Preisspanne (`schaetzePreis`, bei Änderung mit `CountUp` neu hochzählen).
 Query-Parameter aus der Schnellbewertung vorbelegen: `marke`, `modell`, `jahr`, `km`, `wunsch`.
 1. **Fahrzeug:** Marke, Modell (`MARKEN`, `modelleVon`), Variante (frei), Erstzulassung Monat/Jahr, Kilometer, Kraftstoff, Getriebe, Leistung (optional), Farbe.
@@ -42,7 +42,7 @@ Query-Parameter aus der Schnellbewertung vorbelegen: `marke`, `modell`, `jahr`, 
 Absenden: `erstelleLead()`, dann `navigate('/verkaufen/danke/' + lead.id)`.
 Motion: Schrittwechsel horizontal mit Unschärfe, Fortschrittsbalken oben, Zusammenfassung sticky. Mobil: Zusammenfassung als einklappbare Leiste unten.
 
-### W3 Danke-Seite ⬜ `pages/public/VerkaufenDanke.tsx`
+### W3 Danke-Seite ✅ `pages/public/VerkaufenDanke.tsx`
 Lead per ID laden. Große Bestätigung mit Vorgangsnummer, Preisspanne, an wen verteilt (Händlername, Badge "Eigener Ankauf" oder "Partner"), Zeitleiste "Was passiert jetzt" (Anruf in 2 Std., Besichtigung, Angebot, Auszahlung). CTA "Konto anlegen, um Angebote online zu sehen" (B8) und "Als Thomas ansehen" (Demo-Rollenwechsel zu privat, dann K3).
 
 ### W4 So funktioniert's ⬜
@@ -66,11 +66,11 @@ Seitenkopf, Karten für Telefon, WhatsApp, E-Mail, Standort mit Öffnungszeiten,
 
 ## Börse (hell)
 
-### B1 Fahrzeugbörse ⬜ `pages/boerse/Boerse.tsx`
+### B1 Fahrzeugbörse ✅ `pages/boerse/Boerse.tsx`
 Seitenkopf hell kompakt mit großer Suchleiste. Links Filter (Desktop sticky, mobil als Bottom-Sheet): Kategorie (Pkw, Transporter, Wohnmobil, Motorrad), Marke, Modell, Preis von/bis (Slider), Erstzulassung ab, Kilometer bis, Kraftstoff (Chips), Getriebe, Anbieter (Händler/Privat), Umkreis um PLZ (`entfernungKm`), nur unfallfrei, MwSt. ausweisbar. Filter im Query-String halten (teilbar).
 Rechts: Trefferzahl mit `CountUp`, Sortierung (Empfohlen = Top zuerst, Preis auf/ab, km, Neueste, Entfernung), Ansicht Raster/Liste, `FahrzeugKarte`. Aktive Filter als entfernbare Chips. "Suche speichern" (Toast). Leerzustand mit Vorschlag Filter zurücksetzen.
 
-### B2 Fahrzeugdetail ⬜ `pages/boerse/FahrzeugDetail.tsx`
+### B2 Fahrzeugdetail ✅ `pages/boerse/FahrzeugDetail.tsx`
 `zaehleAufruf` beim Öffnen. Galerie groß mit Thumbnails, Klick öffnet `Lightbox`. Titel, Preis groß, Badges. Eckdaten-Raster (EZ, km, Leistung, Kraftstoff, Getriebe, Farbe, Vorbesitzer, HU, Türen, Sitze, Verbrauch, CO2). Ausstattung als Chips mit "alle anzeigen". Beschreibung. Rechts sticky: Anbieterkarte (Händler mit Badge, Bewertung, verifiziert, Link B5; Privat mit Initialen), Buttons Anrufen, WhatsApp, Nachricht (Modal, `starteKonversation`, verlangt Anmeldung: sonst Hinweis mit Demo-Rollenwechsel), Merken, Teilen (Link kopieren).
 Finanzierungsrechner (Anzahlung, Laufzeit, Zins fix 5,99 % Demo, Monatsrate live; Hinweis "Beispielrechnung, kein Angebot"). Inzahlungnahme-Teaser "Dein Auto in Zahlung geben" mit Link W2. Ähnliche Fahrzeuge (gleiche Kategorie, Preis ±30 %). Inserats-ID, Aufrufe, "Inserat melden" (Modal).
 

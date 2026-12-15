@@ -1,0 +1,1 @@
+import{t as e}from"./Platzhalter-D2m0d4Ks.js";import{jt as t}from"./index-DHtxZcd7.js";var n=t();function r(){return(0,n.jsx)(e,{titel:`Konto erstellen`,bauplan:`B8`,hell:!0})}export{r as default};

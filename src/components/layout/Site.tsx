@@ -59,7 +59,7 @@ function Header({ hell }: { hell: boolean }) {
             <Link to={s.angemeldet ? STARTSEITE_JE_ROLLE[s.rolle] : '/login'} className="hidden h-11 items-center gap-2 rounded-full px-4 text-sm font-bold transition hover:bg-current/10 sm:flex">
               <UserRound className="size-5" />{s.angemeldet ? (s.nutzer?.vorname ?? 'Konto') : 'Anmelden'}
             </Link>
-            <Button to="/verkaufen" groesse="md" magnetisch className="hidden md:inline-flex">Auto verkaufen</Button>
+            <span className="hidden md:block"><Button to="/verkaufen" groesse="md" magnetisch>Auto verkaufen</Button></span>
             <button className="flex size-11 items-center justify-center rounded-full lg:hidden" onClick={() => setMenue(true)} aria-label="Menü öffnen"><Menu /></button>
           </div>
         </div>

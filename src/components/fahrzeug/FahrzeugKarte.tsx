@@ -26,14 +26,14 @@ export function MerkButton({ fahrzeugId, className }: { fahrzeugId: string; clas
   )
 }
 
-export function FahrzeugKarte({ f, className, dunkel }: { f: Fahrzeug; className?: string; dunkel?: boolean }) {
+export function FahrzeugKarte({ f, className, dunkel, liste }: { f: Fahrzeug; className?: string; dunkel?: boolean; liste?: boolean }) {
   const a = useDb((db) => anbieter(db, f))
   return (
     <Link to={`/fahrzeug/${f.id}`} data-cursor="Ansehen"
       className={cn('group relative flex flex-col overflow-hidden rounded-xl2 transition duration-500 hover:-translate-y-1',
         dunkel ? 'bg-ink-850 ring-1 ring-white/8 hover:ring-white/20' : 'bg-white ring-1 ring-ink-100 hover:shadow-[0_24px_50px_-24px_rgb(12_14_18/0.35)]',
-        f.promotion === 'highlight' && !dunkel && 'ring-2 ring-signal-500/70', className)}>
-      <div className="relative aspect-[3/2] overflow-hidden">
+        f.promotion === 'highlight' && !dunkel && 'ring-2 ring-signal-500/70', liste && 'sm:flex-row', className)}>
+      <div className={cn('relative aspect-[3/2] overflow-hidden', liste && 'sm:aspect-auto sm:min-h-[210px] sm:w-[300px] sm:shrink-0 lg:w-[360px]')}>
         <FahrzeugBild src={f.bilder[0]} alt={f.titel} label={`${f.marke} ${f.modell}`} className="size-full transition duration-700 ease-out group-hover:scale-[1.06]" />
         <div className="absolute inset-x-0 top-0 flex items-start justify-between p-3">
           <div className="flex flex-wrap gap-1.5">

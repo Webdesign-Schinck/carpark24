@@ -1,0 +1,2 @@
+import{O as e,f as t,jt as n}from"./index-DHtxZcd7.js";var r=n();function i(){return(0,r.jsx)(t,{eyebrow:`Fehler 404`,titel:`Dieser Parkplatz
+ist leer.`,text:`Die Seite gibt es nicht oder nicht mehr.`,children:(0,r.jsxs)(`div`,{className:`mt-8 flex gap-3`,children:[(0,r.jsx)(e,{to:`/`,variante:`light`,children:`Zur Startseite`}),(0,r.jsx)(e,{to:`/boerse`,variante:`outline-dark`,children:`Fahrzeuge ansehen`})]})})}export{i as default};

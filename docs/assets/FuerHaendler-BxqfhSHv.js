@@ -1,1 +1,0 @@
-import{t as e}from"./Platzhalter-C4XDqkiI.js";import{it as t}from"./index-D9u4rFQW.js";var n=t();function r(){return(0,n.jsx)(e,{titel:`Für Händler`,bauplan:`W5`,hell:!1})}export{r as default};

@@ -1,1 +1,0 @@
-import{t as e}from"./Platzhalter-C4XDqkiI.js";import{it as t}from"./index-D9u4rFQW.js";var n=t();function r(){return(0,n.jsx)(e,{titel:`Lead`,bauplan:`A3`,portal:!0})}export{r as default};
